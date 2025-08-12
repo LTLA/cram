@@ -1,0 +1,56 @@
+---
+title: "Mimicking CellRanger's analysis methods"
+author: "Aaron Lun"
+package: cram 
+output: 
+  BiocStyle::html_document
+vignette: >
+  %\VignetteIndexEntry{Mimicking CellRanger}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}  
+---
+
+```{r, echo=FALSE, results="hide", message=FALSE}
+require(knitr)
+opts_chunk$set(error=FALSE, message=FALSE, warning=FALSE)
+```
+
+```{r setup, echo=FALSE, message=FALSE}
+library(cram)
+```
+
+# Introduction
+
+The `r Biocpkg("cram")` package implements some of [CellRanger's](https://www.10xgenomics.com/support/software/cell-ranger/latest) functionality, mostly the cell-calling algorithms.
+The idea is to provide a convenient R-based interface for these methods without the hassle of installing CellRanger itself.
+
+# Cell calling
+
+To demonstrate, let's pull out some test data prior to cell calling:
+
+```{r}
+library(DropletTestFiles)
+path <- getTestFile("tenx-2.1.0-pbmc4k/1.0.0/raw.h5")
+
+library(DropletUtils)
+se <- read10xCounts(path, type="HDF5")
+mat <- as(assay(se), "dgCMatrix")
+dim(mat)
+```
+
+And now we run it through our implementation of CellRanger's cell calling algorithm.
+(Note that the answers will be slightly different from CellRanger itself, due to the differences in the random number generation).
+
+```{r}
+set.seed(42) # pick your fav seed
+library(cram)
+res <- emptyDropsCellRanger(mat)
+summary(res$FDR <= 0.01)
+```
+
+# Session information {-}
+
+```{r}
+sessionInfo()
+```
+

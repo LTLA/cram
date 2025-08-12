@@ -1,0 +1,31 @@
+Package: cram
+Title: CellRanger Analysis Methods
+Version: 0.99.0
+Date: 2025-08-12
+Description:
+    Mimics some of the analysis methods in the CellRanger pipeline from 10X Genomics.
+    This primarily involves implementations of the various cell-calling functions.
+    The aim is to provide a convenient R-based interface to these methods when CellRanger itself is not available.
+Authors@R: c(
+      person("Dongze", "He", role = c("aut", "cre"), email="dongze@gmail.com"),
+      person("Aaron", "Lun", role = "aut"),
+      person("Rob", "Patro", role = "aut")
+    )
+Imports:
+    methods,
+    stats,
+    S4Vectors,
+    Matrix,
+    SummarizedExperiment,
+    BiocParallel,
+    DropletUtils
+Suggests: 
+    testthat,
+    knitr,
+    BiocStyle,
+    rmarkdown,
+    DropletTestFiles
+License: GPL-3
+VignetteBuilder: knitr
+RoxygenNote: 7.3.2
+Encoding: UTF-8
